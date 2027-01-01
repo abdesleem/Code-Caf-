@@ -1,0 +1,126 @@
+/* Code Café — Thanks Page Styles */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 44px 20px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thanks-card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.thanks-card .mono-tag {
+  display: inline-block;
+  color: var(--amber-700);
+  background: rgba(229, 185, 109, 0.22);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.thanks-card h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+}
+
+.thanks-subtitle,
+.empty-state p {
+  margin: 0 0 22px;
+  color: var(--text-muted);
+}
+
+.status-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-700), var(--green-500));
+  color: var(--amber-300);
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 24px rgba(20, 61, 50, 0.22);
+  animation: popIn 0.55s var(--ease-out);
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.receipt-summary {
+  background: linear-gradient(135deg, var(--bg-sage) 0%, var(--bg-sage-soft) 100%);
+  border: 1px solid rgba(20, 98, 77, 0.2);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.receipt-row {
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  border: 1px solid rgba(20, 61, 50, 0.08);
+}
+
+.receipt-row h3 {
+  margin: 0 0 4px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--green-600);
+}
+
+.receipt-row p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--green-900);
+  font-size: 0.98rem;
+}
+
+.thanks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .thanks-card {
+    padding: 26px 18px;
+  }
+
+  .receipt-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .thanks-actions .btn {
+    width: 100%;
+  }
+}

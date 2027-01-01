@@ -1,0 +1,481 @@
+/* Code Café — Shared Visual Identity, Modern Theme & Motion System */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-cream: #f7f6ef;
+  --bg-cream-alt: #fff7ed;
+  --bg-sage: #e6efe7;
+  --bg-sage-soft: #ebf3f1;
+  --surface: #ffffff;
+  --green-950: #0e2c21;
+  --green-900: #12372a;
+  --green-800: #143d32;
+  --green-700: #17493b;
+  --green-600: #245b49;
+  --green-500: #14624d;
+  --amber-500: #f59e0b;
+  --amber-400: #fbbf24;
+  --amber-300: #e5b96d;
+  --amber-200: #f5d49b;
+  --amber-700: #9a5b26;
+  --amber-600: #bd8234;
+  --espresso: #422006;
+  --text-main: #233a32;
+  --text-muted: #526860;
+  --border-soft: rgba(20, 61, 50, 0.12);
+  --shadow-sm: 0 4px 14px rgba(18, 55, 42, 0.06);
+  --shadow-md: 0 12px 32px rgba(18, 55, 42, 0.1);
+  --shadow-lg: 0 24px 48px rgba(14, 44, 33, 0.14);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --mx: 0px;
+  --my: 0px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-main);
+  background-color: var(--bg-cream);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  position: relative;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  color: var(--green-700);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.mono-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+a {
+  color: var(--green-500);
+  text-decoration: none;
+  transition: color 0.25s var(--ease-out);
+}
+
+a:hover {
+  color: var(--amber-700);
+}
+
+/* =========================================================
+   Ambient Moving Coffee Cup Background Layer
+   ========================================================= */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.ambient-orb--amber {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.28), transparent 70%);
+  top: -80px;
+  right: -100px;
+  animation: orbDrift 18s ease-in-out infinite alternate;
+}
+
+.ambient-orb--sage {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(36, 91, 73, 0.14), transparent 70%);
+  bottom: 5%;
+  left: -140px;
+  animation: orbDrift 22s ease-in-out infinite alternate-reverse;
+}
+
+.floating-cup {
+  position: absolute;
+  opacity: 0.09;
+  color: var(--green-800);
+  will-change: transform;
+  transform: translate3d(var(--mx), var(--my), 0);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.floating-cup svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.floating-cup--1 {
+  width: 130px;
+  top: 14%;
+  left: 4%;
+  animation: cupFloatA 14s ease-in-out infinite;
+}
+
+.floating-cup--2 {
+  width: 170px;
+  top: 48%;
+  right: 3%;
+  opacity: 0.08;
+  animation: cupFloatB 18s ease-in-out infinite;
+}
+
+.floating-cup--3 {
+  width: 105px;
+  bottom: 12%;
+  left: 10%;
+  opacity: 0.07;
+  animation: cupFloatA 16s ease-in-out infinite reverse;
+}
+
+.floating-cup--4 {
+  width: 90px;
+  top: 24%;
+  right: 14%;
+  opacity: 0.06;
+  animation: cupFloatB 13s ease-in-out infinite;
+}
+
+.floating-cup .cup-steam {
+  stroke: var(--amber-600);
+  animation: steamWave 3.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.floating-cup .cup-steam:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.floating-cup .cup-steam:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes orbDrift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(40px, 30px) scale(1.08);
+  }
+}
+
+@keyframes cupFloatA {
+  0%, 100% {
+    transform: translate3d(calc(var(--mx) * 0.4), calc(var(--my) * 0.4), 0) translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--mx) * 0.4), calc(var(--my) * 0.4), 0) translateY(-26px) rotate(6deg);
+  }
+}
+
+@keyframes cupFloatB {
+  0%, 100% {
+    transform: translate3d(calc(var(--mx) * -0.5), calc(var(--my) * -0.5), 0) translateY(0px) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--mx) * -0.5), calc(var(--my) * -0.5), 0) translateY(22px) rotate(-7deg);
+  }
+}
+
+@keyframes steamWave {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0) scaleY(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-6px) scaleY(1.08);
+  }
+}
+
+/* Keep page content above ambient layer */
+header.site-header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   Header & Navigation
+   ========================================================= */
+header.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(20, 61, 50, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(229, 185, 109, 0.18);
+  padding: 12px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 8px 24px rgba(14, 44, 33, 0.14);
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.brand-link:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+header.site-header img {
+  width: 152px;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.nav-toggle {
+  display: none;
+  background: rgba(36, 91, 73, 0.7);
+  border: 1px solid rgba(229, 185, 109, 0.35);
+  color: #fff7ed;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f7f6ef;
+  background-color: rgba(36, 91, 73, 0.75);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 247, 237, 0.08);
+  transition: all 0.25s var(--ease-out);
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--green-900);
+  background-color: var(--amber-300);
+  border-color: var(--amber-400);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(229, 185, 109, 0.28);
+}
+
+/* =========================================================
+   Buttons & Reusable Controls
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-primary {
+  background-color: var(--green-800);
+  color: #fff7ed;
+  border-color: var(--green-600);
+}
+
+.btn-primary:hover {
+  background-color: var(--amber-300);
+  color: var(--green-950);
+  border-color: var(--amber-400);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(229, 185, 109, 0.35);
+}
+
+.btn-accent {
+  background-color: var(--amber-400);
+  color: var(--green-950);
+  border-color: var(--amber-400);
+}
+
+.btn-accent:hover {
+  background-color: var(--amber-300);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(251, 191, 36, 0.35);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--green-800);
+  border-color: var(--green-600);
+}
+
+.btn-outline:hover {
+  background-color: var(--green-800);
+  color: #fff7ed;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   Scroll Reveal Motion
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+footer.site-footer {
+  margin-top: auto;
+  background: linear-gradient(135deg, var(--green-950), var(--green-800));
+  color: #e6efe7;
+  text-align: center;
+  padding: 32px 20px;
+  border-top: 1px solid rgba(229, 185, 109, 0.2);
+}
+
+footer.site-footer .footer-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+footer.site-footer p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: rgba(230, 239, 231, 0.88);
+}
+
+footer.site-footer a {
+  color: var(--amber-200);
+  font-weight: 600;
+}
+
+footer.site-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* =========================================================
+   Responsive Header
+   ========================================================= */
+@media (max-width: 780px) {
+  header.site-header {
+    flex-wrap: wrap;
+    padding: 12px 5%;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  header.site-header nav {
+    width: 100%;
+    display: none;
+  }
+
+  header.site-header nav.is-open {
+    display: block;
+    animation: navSlideDown 0.25s var(--ease-out);
+  }
+
+  header.site-header nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 10px;
+  }
+
+  header.site-header nav a {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@keyframes navSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ambient-orb,
+  .floating-cup,
+  .floating-cup .cup-steam {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

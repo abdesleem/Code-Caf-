@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve a Table | Code Café</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/reserve.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand-link" href="index.html">
+      <img src="images/logo.svg" alt="Code Café logo" width="152" height="48">
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a class="active" href="reserve.html">Reserve a Table</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-intro reveal is-visible">
+      <span class="mono-tag">Study &amp; Work Spots</span>
+      <h1>Reserve Your Table</h1>
+      <p>Fill out the form below to book your study spot and preview your live reservation summary.</p>
+    </div>
+
+    <div id="contener" class="reserve-layout reveal is-visible">
+      <form id="form1" action="thanks.html" method="get">
+        <fieldset id="fieldset1">
+          <legend>Personal Information</legend>
+
+          <div class="field-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Omar Hassan" required>
+          </div>
+
+          <div class="field-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="omar@example.com" required>
+          </div>
+        </fieldset>
+
+        <fieldset id="fieldset2">
+          <legend>Reservation Details</legend>
+
+          <div id="datetime" class="datetime-row">
+            <div id="data_box" class="field-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required>
+            </div>
+
+            <div id="time_box" class="field-group">
+              <label for="time">Time</label>
+              <select id="time" name="time" required>
+                <option value="" selected disabled>Choose a time</option>
+                <option value="02:00 PM">02:00 PM</option>
+                <option value="04:00 PM">04:00 PM</option>
+                <option value="06:00 PM">06:00 PM</option>
+                <option value="08:00 PM">08:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="guests">Number of Guests</label>
+            <select id="guests" name="guests">
+              <option value="1 Person">1 Person</option>
+              <option value="2 People">2 People</option>
+              <option value="3 People">3 People</option>
+              <option value="4 or more">4 or more</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Preferred Seating</span>
+            <div id="Preferred" class="seating-options">
+              <label class="seating-pill" for="quiet">
+                <input type="radio" id="quiet" name="seating" value="Quiet Zone" required>
+                <span>Quiet Zone</span>
+              </label>
+
+              <label class="seating-pill" for="group">
+                <input type="radio" id="group" name="seating" value="Group Table">
+                <span>Group Table</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Confirm Reservation</button>
+          <button type="reset" class="btn btn-outline">Clear Form</button>
+        </div>
+      </form>
+
+      <aside id="summary" class="summary-card" aria-label="Live Reservation Summary">
+        <div class="summary-header">
+          <span class="mono-tag">Live Preview</span>
+          <h2>Reservation Summary</h2>
+        </div>
+
+        <div class="summary-items">
+          <div id="summary-date" class="summary-row">
+            <h3>Date</h3>
+            <p id="dis_date">Choose a date</p>
+          </div>
+
+          <div id="summary-time" class="summary-row">
+            <h3>Time</h3>
+            <p id="selc_time">Choose a time</p>
+          </div>
+
+          <div id="summary-guests" class="summary-row">
+            <h3>Guests</h3>
+            <p id="dis_guest">1 Person</p>
+          </div>
+
+          <div id="summary-seating" class="summary-row">
+            <h3>Seating</h3>
+            <p id="dis_Seating">Choose a seating area</p>
+          </div>
+        </div>
+
+        <p class="summary-note">This is a demo reservation for Code Café.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Coffee for your breaks. Space for your ideas.</p>
+      <p>&copy; 2026 Code Café. A student project.</p>
+    </div>
+  </footer>
+
+  <script src="js/motion.js"></script>
+  <script src="js/reserve.js"></script>
+</body>
+
+</html>

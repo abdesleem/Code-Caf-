@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You | Code Café</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/thanks.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand-link" href="index.html">
+      <img src="images/logo.svg" alt="Code Café logo" width="152" height="48">
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a href="reserve.html">Reserve a Table</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div id="box" class="thanks-card reveal is-visible">
+      <div id="nonReserveation" class="empty-state">
+        <span class="mono-tag">No Reservation Yet</span>
+        <h1>Start a Reservation</h1>
+        <p>Choose a date, time, and seating area to see your reservation summary here.</p>
+        <div class="thanks-actions">
+          <a href="reserve.html" class="btn btn-primary">Go to Reservation Form</a>
+          <a href="index.html" class="btn btn-outline">Back to Home</a>
+        </div>
+      </div>
+
+      <div id="reserveation" class="confirmed-state" hidden>
+        <div class="status-badge" aria-hidden="true">&#10003;</div>
+        <span class="mono-tag">Spot Reserved</span>
+        <h1 id="thanks-heading">Thank you for your reservation!</h1>
+        <p class="thanks-subtitle">Here are the details of your latest demo reservation:</p>
+
+        <section id="summary" class="receipt-summary" aria-label="Reservation Summary">
+          <div id="summary-date" class="receipt-row">
+            <h3>Date</h3>
+            <p id="dis_date">Choose a date</p>
+          </div>
+          <div id="summary-time" class="receipt-row">
+            <h3>Time</h3>
+            <p id="dis_time">Choose a time</p>
+          </div>
+          <div id="summary-guests" class="receipt-row">
+            <h3>Guests</h3>
+            <p id="dis_guest">1 Person</p>
+          </div>
+          <div id="summary-seating" class="receipt-row">
+            <h3>Seating</h3>
+            <p id="dis_Seating">Choose a seating area</p>
+          </div>
+        </section>
+
+        <div class="thanks-actions">
+          <a href="index.html#menu" class="btn btn-primary">Browse the Menu</a>
+          <a href="reserve.html" class="btn btn-outline">Make Another Reservation</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Coffee for your breaks. Space for your ideas.</p>
+      <p>&copy; 2026 Code Café. A student project.</p>
+    </div>
+  </footer>
+
+  <script src="js/motion.js"></script>
+  <script src="js/thanks.js"></script>
+</body>
+
+</html>

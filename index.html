@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Café | Coffee, Code, Community</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+  <header class="site-header" id="top">
+    <a class="brand-link" href="index.html">
+      <img src="images/logo.svg" alt="Code Café logo" width="152" height="48">
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+        <li><a href="reserve.html">Reserve a Table</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero Section with Animated Moving Coffee Cup -->
+    <section id="hero" class="hero-card reveal is-visible">
+      <div class="hero-glow hero-glow--1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--2" aria-hidden="true"></div>
+
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge mono-tag">Coffee • Code • Community</span>
+          <h1>Good coffee.<br>Great code.<br><span>Better company.</span></h1>
+          <p>Welcome to Code Café, a cozy place for students, developers, and curious minds. Grab your favorite drink,
+            open your laptop, and make something meaningful.</p>
+
+          <ul class="hero-perks">
+            <li><strong>Fast Wi-Fi</strong><span>Stay connected</span></li>
+            <li><strong>Study Corners</strong><span>Find your focus</span></li>
+            <li><strong>Fresh Coffee</strong><span>Fuel your ideas</span></li>
+          </ul>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-accent">Explore Menu</a>
+            <a href="reserve.html" class="btn hero-btn-secondary">Reserve a Table</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Animated Code Café coffee cup">
+          <div class="hero-orbit-ring" aria-hidden="true"></div>
+          <span class="code-chip code-chip--1 mono-tag" aria-hidden="true">&lt;/&gt;</span>
+          <span class="code-chip code-chip--2 mono-tag" aria-hidden="true">{ coffee: true }</span>
+
+          <svg class="hero-cup-svg" viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" role="img"
+            aria-label="Steaming coffee cup representing Code Café">
+            <!-- Soft saucer shadow -->
+            <ellipse class="cup-shadow" cx="195" cy="308" rx="95" ry="16" fill="#091f17" opacity="0.45" />
+            <!-- Moving cup group -->
+            <g class="hero-cup-group">
+              <!-- Rising animated steam -->
+              <path class="hero-steam hero-steam--1" d="M150 112 Q132 82 150 54" stroke="#fbbf24" stroke-width="8"
+                fill="none" stroke-linecap="round" />
+              <path class="hero-steam hero-steam--2" d="M195 104 Q177 74 195 44" stroke="#fff7ed" stroke-width="8"
+                fill="none" stroke-linecap="round" />
+              <path class="hero-steam hero-steam--3" d="M240 112 Q222 82 240 54" stroke="#fbbf24" stroke-width="8"
+                fill="none" stroke-linecap="round" />
+
+              <!-- Cup handle -->
+              <path d="M268 158 h34 a34 34 0 0 1 0 68 h-34" fill="none" stroke="#422006" stroke-width="10"
+                stroke-linecap="round" />
+              <path d="M268 158 h34 a34 34 0 0 1 0 68 h-34" fill="none" stroke="#fff7ed" stroke-width="4"
+                stroke-linecap="round" opacity="0.65" />
+
+              <!-- Cup body -->
+              <path d="M122 132 h146 v108 a42 42 0 0 1 -42 42 h-62 a42 42 0 0 1 -42 -42 z" fill="#fff7ed"
+                stroke="#422006" stroke-width="9" />
+
+              <!-- Coffee surface / rim -->
+              <ellipse cx="195" cy="134" rx="71" ry="12" fill="#422006" />
+              <ellipse cx="195" cy="134" rx="58" ry="7" fill="#9a5b26" opacity="0.7" />
+
+              <!-- Code emblem on cup -->
+              <text x="195" y="216" font-family="'JetBrains Mono', monospace" font-size="28" font-weight="700"
+                text-anchor="middle" fill="#143d32">&lt;☕/&gt;</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="surface-card reveal">
+      <div class="section-heading">
+        <span class="mono-tag">Our Story</span>
+        <h2>More than a cup of coffee</h2>
+      </div>
+      <p>We created Code Café for people who love learning, building, and sharing ideas. Whether you are fixing a bug
+        before class or planning your next big project, there is a seat for you here.</p>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="reveal">
+      <div class="section-heading section-heading--center">
+        <span class="mono-tag">Freshly Brewed &amp; Baked</span>
+        <h2>The Student Menu</h2>
+      </div>
+
+      <div id="Filter" class="filter-bar">
+        <div id="Serche_name" class="filter-field">
+          <label for="name-search">Search the menu</label>
+          <input type="text" id="name-search" name="name-search" placeholder="Search Espresso, Latte, Cookie...">
+        </div>
+
+        <div id="Categories" class="filter-field">
+          <label for="category_Filter">Categories</label>
+          <select name="category_Filter" id="category_Filter">
+            <option value="All">All Items</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Baked Goods">Baked Goods</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="products-container" class="products-grid"></div>
+
+      <section id="favorites" class="favorites-card reveal">
+        <div id="favorites-list">
+          <h3 id="emptyMessage">Favorites (0)</h3>
+          <p>Your favorite picks for this visit will appear here.</p>
+        </div>
+        <div id="message" aria-live="polite"></div>
+      </section>
+
+      <div class="menu-cta">
+        <a href="reserve.html" class="btn btn-primary">Planning a group study session? Reserve a table &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="reveal">
+      <div class="section-heading section-heading--center">
+        <span class="mono-tag">Atmosphere</span>
+        <h2>Inside The Café</h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="images/gallery-team.svg" alt="Students studying together" width="300">
+          </div>
+          <figcaption>Study together with your team.</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="images/gallery-code.svg" alt="Building a coding project" width="300">
+          </div>
+          <figcaption>Build something amazing.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Visit Us Section -->
+    <section id="visit" class="surface-card reveal">
+      <div class="section-heading">
+        <span class="mono-tag">Location &amp; Hours</span>
+        <h2>Come Say Hello</h2>
+      </div>
+
+      <div class="visit-grid">
+        <div class="visit-info">
+          <address>
+            <strong>Code Café</strong><br>
+            Student Street, Gaza City<br>
+            Palestine
+          </address>
+
+          <aside class="student-tip">
+            <h3>Student tip</h3>
+            <p>Bring your charger, save your work often, and remember to take a break.</p>
+          </aside>
+        </div>
+
+        <div class="visit-table-wrap">
+          <table>
+            <caption>Weekly opening hours</caption>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Saturday – Wednesday</td>
+                <td rowspan="2">8:00 AM – 9:00 PM</td>
+              </tr>
+              <tr>
+                <td>Thursday</td>
+              </tr>
+              <tr>
+                <td>Friday</td>
+                <td>2:00 PM – 9:00 PM</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2"><em>* Closed on public holidays</em></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Media Section -->
+    <section id="media" class="surface-card reveal">
+      <div class="section-heading section-heading--center">
+        <span class="mono-tag">Take a Peek</span>
+        <h2>A tiny café moment</h2>
+        <p class="media-subtitle">Watch our introduction:</p>
+      </div>
+      <div class="video-frame">
+        <video controls width="500">
+          <source src="media/intro.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="#top">Back to top &uarr;</a>
+      <p>Coffee for your breaks. Space for your ideas.</p>
+      <p>&copy; 2026 Code Café. A student project.</p>
+    </div>
+  </footer>
+
+  <script src="js/motion.js"></script>
+  <script src="js/index.js"></script>
+</body>
+
+</html>
